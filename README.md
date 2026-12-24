@@ -1,79 +1,81 @@
 # Stash
 
-Kopyaladığın her şeyi ekranın altında açılan bir kart destesinde tutar. Desteyi kısayolla aç, kartı seç, imlecin olduğu yere yapışsın. KDE Plasma 6 (Wayland) içindir.
+[Türkçe](README.tr.md)
 
-![Açık deste](ekran/deste.png)
+Keeps everything you copy in a deck of cards that opens at the bottom of the screen. Open the deck with a shortcut, pick a card, and it is pasted where your cursor is. For KDE Plasma 6 (Wayland).
 
-Yazı, biçimli yazı, bağlantı, kod, renk, resim ve dosya listelerini tanır; her kart kendi içeriğini gösterir. Bir uygulama kapanınca kopyaladığın şey panoda kalır.
+![Open deck](ekran/deste.png)
 
-## Kurulum
+It recognises text, rich text, links, code, colours, images and file lists, and each card shows its own content. What you copied stays on the clipboard after the app you copied it from closes. The interface is in Turkish.
 
-Güncel Arch ya da CachyOS'ta derlenmiş paketle:
+## Installation
+
+With the prebuilt package, on an up-to-date Arch or CachyOS:
 
 ```sh
 curl -L https://github.com/oktayyavuz/stash/releases/latest/download/stash-x86_64.tar.gz | tar xz
 ./stash/kur.sh --otomatik
 ```
 
-Kaynaktan:
+From source:
 
+```sh
+./kur.sh --otomatik      # install and start at login
+~/.local/bin/stash       # start now
 ```
-./kur.sh --otomatik      # kur, oturum açılınca kendiliğinden başlasın
-~/.local/bin/stash       # hemen başlat
-```
 
-Yalnız senin kullanıcına kurulur, yönetici yetkisi istemez. Güncellemek için `./kur.sh` yeniden çalıştırılır; geçmişin ve ayarların durur. Kaynaktan derlemek için Rust (`cargo`) gerekir.
+It installs for your user only and needs no administrator rights. To update, run `./kur.sh` again; your history and settings are kept. Building from source needs Rust (`cargo`).
 
-## Tuşlar
+## Keys
 
 | | |
 |---|---|
-| `Meta+Shift+V` | desteyi aç, kapat |
-| yazmaya başla | ara (içerik, ad, tür ve uygulama) |
-| `←` `→` ya da tekerlek | kartlar arasında gez |
-| `Enter`, `1`–`9` ya da tık | yapıştır |
-| `Shift+Enter` | düz metin olarak yapıştır |
-| `Ctrl+C` | yalnız panoya koy |
-| `Boşluk` | büyük göster |
-| `Ctrl+P`, `F2` | iğnele, ad ver |
-| `Delete`, `Ctrl+Z` | sil, geri al |
-| `Tab` | tür süzgeci |
-| `Esc` | kapat |
+| `Meta+Shift+V` | open or close the deck |
+| start typing | search (content, name, type and app) |
+| `←` `→` or the wheel | move between cards |
+| `Enter`, `1`–`9` or click | paste |
+| `Shift+Enter` | paste as plain text |
+| `Ctrl+C` | copy to the clipboard only |
+| `Space` | large preview |
+| `Ctrl+P`, `F2` | pin, name |
+| `Delete`, `Ctrl+Z` | delete, undo |
+| `Tab` | filter by type |
+| `Esc` | close |
 
-Sağ tık bu işlerin menüsünü açar. Kart tutulup başka bir pencereye sürüklenebilir. İğneli kartlar sınırlara takılmaz; "İğneli" süzgecinde `Ctrl+←` `Ctrl+→` ile sıralanır.
+Right-click opens a menu with the same actions. You can drag a card into another window. Pinned cards are exempt from the limits; in the "İğneli" (pinned) filter, `Ctrl+←` `Ctrl+→` reorder them.
 
-![Büyük gösterim](ekran/onizleme.png)
+![Large preview](ekran/onizleme.png)
 
-### Meta+V'yi Stash'e vermek
+### Giving Meta+V to Stash
 
-Meta+V, Plasma'nın kendi pano geçmişindedir; Stash ona dokunmaz. Değiştirmek için Sistem Ayarları > Klavye > Kısayollar bölümünde Meta+V'yi Pano'nun (Klipper) satırından kaldır, sonra aynı yerde Stash'in "Desteyi aç" satırına ata. İkisi yan yana çalışabilir.
+Meta+V belongs to Plasma's own clipboard history, and Stash leaves it alone. To change that, go to System Settings > Keyboard > Shortcuts, remove Meta+V from the clipboard (Klipper) entry, then assign it to Stash's "Desteyi aç" (open the deck) entry. The two can run side by side.
 
-## Gizlilik
+## Privacy
 
-- Hiçbir ağ bağlantısı kurmaz. Geçmiş `~/.local/state/stash` içinde, yalnız senin okuyabileceğin izinlerle durur; şifrelenmez.
-- Parola olarak işaretlenen içerik hiç saklanmaz. Parola yöneticilerinden ve ayarlarda seçtiğin uygulamalardan kopyalananlar da saklanmaz.
-- Kayıt destedeki düğmeyle ya da `stash duraklat` ile durur, `stash surdur` ile sürer.
-- "Yalnız bellekte tut" açıkken geçmiş diske yazılmaz, oturum kapanınca gider. İğneli kartlar yine diskte durur.
+- It makes no network connections. The history is in `~/.local/state/stash`, readable only by you; it is not encrypted.
+- Content marked as a password is never stored. Neither is anything copied from password managers or from apps you choose in the settings.
+- Recording stops with the button in the deck or `stash duraklat`, and resumes with `stash surdur`.
+- With "Yalnız bellekte tut" (keep in memory only) on, the history is not written to disk and is gone when you log out. Pinned cards still stay on disk.
 
-## Ayarlar
+## Settings
 
-![Ayarlar](ekran/ayarlar.png)
+![Settings](ekran/ayarlar.png)
 
-Destedeki ayar düğmesi ya da `stash ayarlar` açar: kart sayısı (300), süre (1 ay), kendiliğinden yapıştırma, resimler, hareketi azaltma, saklanmayacak uygulamalar, geçmişi silme. Dosyası `~/.config/stash.json`. Listede olmayan bir uçbirim `Ctrl+Shift+V` istiyorsa uygulama kimliğini oradaki `ucbirimler` listesine ekle.
+Open them from the button in the deck or with `stash ayarlar`: number of cards (300), age (1 month), automatic pasting, images, reduced motion, apps to ignore, clearing the history. The file is `~/.config/stash.json`. If a terminal that is not on the list needs `Ctrl+Shift+V`, add its application ID to the `ucbirimler` list there.
 
-## Kaldırma
+## Uninstalling
 
+```sh
+./kaldir.sh              # removes the program, keeps history and settings
+./kaldir.sh --hepsi      # removes everything
 ```
-./kaldir.sh              # program gider, geçmiş ve ayarlar kalır
-./kaldir.sh --hepsi      # hepsi gider
-```
 
-## Bilinen sınırlar
+## Known limits
 
-- Kaynak uygulama, kopyalama anında etkin olan pencereden anlaşılır. Arka planda kopyalayan bir uygulama yanlış görünebilir, uygulamaya göre saklamama da buna bağlıdır.
-- Parolayı işaretlemeden panoya koyan ve listede olmayan bir uygulama tanınmaz; onu ayarlardan ekle.
-- `Ctrl+V` ile yapıştırmayan uygulamalarda kart panoya konur, yapıştırmayı sen yaparsın.
-- 8 MB'tan büyük yazı ve 64 MB'tan büyük resim saklanmaz. Geçmişin tamamı 600 MB'ı aşınca en eski iğnesiz kartlar gider. Uzun yazılarda arama ilk 20.000 harfe bakar.
-- Plasma 6.8 ile denendi. X11 oturumunda çalışmaz.
+- The source app is taken from the window that was active when you copied. An app that copies in the background may be misattributed, and ignoring by app depends on this too.
+- An app that puts a password on the clipboard without marking it, and is not on the list, is not recognised; add it in the settings.
+- In apps that do not paste with `Ctrl+V`, the card goes to the clipboard and you paste it yourself.
+- Text over 8 MB and images over 64 MB are not stored. When the whole history passes 600 MB, the oldest unpinned cards go. In long texts, search covers the first 20,000 characters.
+- Tested with Plasma 6.8. It does not work in an X11 session.
 
-`testler/calistir.sh` bütün testleri çalıştırır. Lisans: GPL-3.0-or-later. Yazı tipi: Onest (SIL OFL 1.1).
+`testler/calistir.sh` runs all tests. License: GPL-3.0-or-later. Font: Onest (SIL OFL 1.1).
