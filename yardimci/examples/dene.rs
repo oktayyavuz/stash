@@ -82,6 +82,7 @@ fn simge(t: &str) -> u32 {
         "enter" => 0xff0d,
         "esc" => 0xff1b,
         "tab" => 0xff09,
+        "f11" => 0xffc8,
         "sil" => 0xffff,
         "geri" => 0xff08,
         "sol" => 0xff51,
