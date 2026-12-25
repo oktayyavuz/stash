@@ -167,6 +167,17 @@ fn main() {
                     bekle(ms.parse().unwrap());
                     continue;
                 }
+                // "_alt" basılı tutar, "^alt" bırakır
+                if let Some(k) = t.strip_prefix('_').filter(|k| !k.is_empty()) {
+                    g.keyboard_keysym(simge(k), 1);
+                    bekle(35);
+                    continue;
+                }
+                if let Some(k) = t.strip_prefix('^').filter(|k| !k.is_empty()) {
+                    g.keyboard_keysym(simge(k), 0);
+                    bekle(35);
+                    continue;
+                }
                 let l: Vec<u32> = t.split('+').map(simge).collect();
                 l.iter().for_each(|s| g.keyboard_keysym(*s, 1));
                 bekle(12);
