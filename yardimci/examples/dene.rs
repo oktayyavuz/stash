@@ -91,6 +91,7 @@ fn simge(t: &str) -> u32 {
         "bas" => 0xff50,
         "son" => 0xff57,
         "bosluk" => 0x20,
+        "print" => 0xff61,
         "f2" => 0xffbf,
         t => harf(t.chars().next().unwrap()),
     }
